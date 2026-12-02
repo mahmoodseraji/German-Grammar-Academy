@@ -3,7 +3,7 @@
 A German grammar learning module designed to become part of **Deutsch Meister**.
 
 ## Architecture
-This repository intentionally follows the host application's architecture: static HTML, CSS, vanilla JavaScript ES modules, IndexedDB-compatible design, and service-worker offline caching. It does not use React or Vite.
+This repository intentionally follows the host application's architecture: static HTML, CSS, vanilla JavaScript ES modules, its own IndexedDB database (`GrammarAcademyDB`), and service-worker offline caching. It does not use React or Vite.
 
 ## Learning levels
 - **A1:** active development scope — six sections and 46 topics.
@@ -28,7 +28,7 @@ npm run check
 ```
 
 ## Current milestone
-Phase 1 establishes the application shell, A1 curriculum navigation, lesson-flow preview, responsive interface, and offline shell. Teaching content, interactive exercises, and saved progress are subsequent milestones.
+Phase 1 establishes the application shell, A1 curriculum navigation, lesson-flow preview, responsive interface, and offline shell. The first interactive lesson is available. Completion progress is saved independently in `GrammarAcademyDB` on this device.
 
 ## Integration target
 https://github.com/mahmoodseraji/phonon-migration-v4
