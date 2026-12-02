@@ -7,7 +7,8 @@ German Grammar Academy is a learning module intended to be merged into Deutsch M
 - No React, React DOM, Vite, JSX, or framework-specific runtime.
 - Use ES modules under `js/`, shared CSS tokens and app styles under `css/`.
 - No backend or account requirement.
-- Grammar-specific persistence must use separate IndexedDB object stores and additive schema upgrades when integration begins.
+- Grammar Academy owns a separate IndexedDB database named `GrammarAcademyDB` (version 1), with `lessonProgress` and `settings` stores. It never opens, upgrades, or writes to Deutsch Meister's database.
+- When merged, this database remains independently named and independently versioned; only an explicit future migration plan may change that boundary.
 - Never alter existing Deutsch Meister vocabulary, SM-2, Leitner, review-log, or story records.
 - Service-worker cache names must be namespaced to avoid deleting or replacing the host app's caches.
 - All curriculum and lesson content uses stable IDs; never use display labels or array positions as persistence keys.
