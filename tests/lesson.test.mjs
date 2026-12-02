@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { getLesson, lessons } from "../js/data/lessons.js";
+import { checkAnswer, getLessonStats } from "../js/lesson-engine.js";
+test("first A1 lesson contains all four stages, a pronoun table and eight exercises",()=>{const l=getLesson("ich-und-du");assert.ok(l);for(const stage of ["discover","understand","practice","review"])assert.ok(l[stage]);assert.equal(l.understand.table.length,9);assert.equal(l.practice.length,8);assert.equal(l.discover.lines.length,4);});
+test("unknown lesson IDs return null",()=>assert.equal(getLesson("missing"),null));
+test("choice answers ignore case but reject incorrect options",()=>{const q={type:"choice",answer:"Ich",explanation:"First person."};assert.equal(checkAnswer(q,"ich").correct,true);assert.equal(checkAnswer(q,"du").correct,false);});
+test("text answers are trimmed but preserve required capitalisation",()=>{const q={type:"text",answers:["Sie"],explanation:"Formal you."};assert.equal(checkAnswer(q," Sie ").correct,true);assert.equal(checkAnswer(q,"sie").correct,false);});
+test("lesson statistics count correct answers and calculate a percentage",()=>{const qs=[{id:"a",type:"choice",answer:"wir",explanation:""},{id:"b",type:"choice",answer:"du",explanation:""}];const s=getLessonStats(qs,{a:"wir",b:"ich"});assert.equal(s.total,2);assert.equal(s.correct,1);assert.equal(s.percentage,50);});
+test("all authored practice question IDs are unique",()=>{for(const l of Object.values(lessons)){const ids=l.practice.map(q=>q.id);assert.equal(new Set(ids).size,ids.length);}});
