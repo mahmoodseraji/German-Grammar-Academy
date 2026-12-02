@@ -1,39 +1,47 @@
-# Technical Architecture — Phase 1
+# Technical Architecture — Deutsch Meister-compatible module
 
-## Stack
-- React 19 for the user interface.
-- Vite 6 for local development and production builds.
-- JavaScript ES modules for the initial implementation.
-- Lucide React for consistent interface icons.
-- Custom CSS design tokens and responsive styles; no CSS framework is required.
+## Integration decision
+German Grammar Academy is a learning module intended to be merged into Deutsch Meister. It must not establish a competing application framework or a second learning platform. The implementation therefore follows the existing Deutsch Meister architecture: static HTML, CSS, vanilla JavaScript ES modules, IndexedDB, and a service worker.
 
-## Application layers
+## Compatibility rules
+- No React, React DOM, Vite, JSX, or framework-specific runtime.
+- Use ES modules under `js/`, shared CSS tokens and app styles under `css/`.
+- No backend or account requirement.
+- Grammar-specific persistence must use separate IndexedDB object stores and additive schema upgrades when integration begins.
+- Never alter existing Deutsch Meister vocabulary, SM-2, Leitner, review-log, or story records.
+- Service-worker cache names must be namespaced to avoid deleting or replacing the host app's caches.
+- All curriculum and lesson content uses stable IDs; never use display labels or array positions as persistence keys.
 
+## Current module structure
 ```
-src/
-  main.jsx                 React entry point
-  App.jsx                  App shell, navigation and page composition
-  styles.css               Design tokens, components and responsive layout
+index.html
+manifest.json
+sw.js
+css/
+  tokens.css
+  app.css
+js/
+  app.js
   data/
-    curriculum.js          Level, unit and lesson metadata
+    curriculum.js
+tests/
+  curriculum.test.mjs
+docs/
+  APP_MANIFEST.md
+  TECHNICAL_ARCHITECTURE.md
 ```
 
-The first release is intentionally frontend-only. It does not require a backend, account system, or external database.
+The current CSS tokens mirror the host application's token names and dark/light theme contract. At merge time, the module will consume the host's shared token file rather than ship a duplicate.
 
 ## Curriculum model
-
-Levels contain ordered units; units contain ordered lessons. Each level, unit and lesson must use a stable string ID. UI labels and array positions must never be used as progress identifiers.
-
-A1 content is active. A2 and B1 are represented as planned levels and must not expose unfinished lessons as available.
-
-## Planned extension points
-
-- Lesson content: structured lesson data separated from React presentation.
-- Exercise engine: reusable renderers and answer validators keyed by exercise type.
-- Progress service: versioned local persistence keyed by stable lesson/exercise IDs.
-- Import/export: versioned progress data format.
-- PWA: manifest, service worker and offline content caching after the core experience is validated.
+A1 follows the six sections and 46 ordered topics in the user's supplied *Grammatik leicht A1* table of contents. A2 and B1 exist as level metadata only and remain unavailable until their own curricula are validated.
 
 ## Phase 1 boundary
+The module includes its static application shell, level cards, A1 section navigation, lesson navigation, lesson-flow preview, responsive styles, manifest, and offline shell caching. It does not yet include lesson teaching content, exercise checking, learner progress, or IndexedDB stores.
 
-Phase 1 delivers the responsive app shell, dashboard, level selection, A1 unit and lesson navigation, and a lesson-flow preview. It does not claim that lesson teaching content, exercise checking, or saved progress are implemented; those belong to subsequent phases.
+## Next integration steps
+1. Add the Grammar entry point to Deutsch Meister navigation.
+2. Load module routes/views without creating a second app shell.
+3. Add grammar-only stores through an additive IndexedDB version upgrade coordinated with the host database.
+4. Namespace service-worker cache entries and merge assets into the host service worker.
+5. Keep all existing Deutsch Meister regression tests passing.
