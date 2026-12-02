@@ -1,0 +1,11 @@
+{
+  "name": "German Grammar Academy",
+  "short_name": "Grammar Academy",
+  "description": "A structured German grammar learning module designed to integrate with Deutsch Meister.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#111827",
+  "orientation": "portrait-primary"
+}
