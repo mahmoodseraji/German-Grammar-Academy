@@ -55,3 +55,39 @@
 .check-button,.primary-button{margin-top:12px;padding:10px 15px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:800;cursor:pointer}.answer-feedback{margin-top:9px;color:var(--muted);font-size:11px;line-height:1.55}.answer-feedback:not(:empty){padding:10px;border-radius:8px;background:var(--surface-2)}.answer-feedback.correct{color:#16834b}.answer-feedback.incorrect{color:#b45309}.practice-summary{margin-top:13px;color:var(--muted);font-size:11px}
 .review-points{display:grid;gap:9px;padding-left:20px;font-size:13px;line-height:1.5}.review-challenge{margin:16px 0}.review-challenge p{margin:6px 0 0}.primary-button:disabled{opacity:.45;cursor:not-allowed}.completion-message{color:#16834b;font-size:12px}.lesson-row:disabled{opacity:.55;cursor:not-allowed}.lesson-tag{color:var(--muted);font-size:9px;font-weight:800}
 @media(max-width:680px){.teaching-section{padding:15px}.note-grid{grid-template-columns:1fr}.dialogue-line{grid-template-columns:48px 1fr}.lesson-tabs{top:60px}.grammar-table{min-width:540px}}
+
+/* Readability and mobile form usability */
+body{font-size:16px;line-height:1.55}
+.page-heading p,.lesson-heading p{font-size:16px;line-height:1.65}
+.eyebrow,.topbar-context{font-size:11px}
+.level-card p,.unit-card p,.lesson-copy small{font-size:14px;line-height:1.55}
+.lesson-copy strong{font-size:15px}
+.lesson-tabs a{font-size:13px}
+.teaching-section{line-height:1.65}
+.teaching-section>p{font-size:16px;line-height:1.7;color:var(--text)}
+.section-kicker,.exercise-number{font-size:11px}
+.teaching-section h2{font-size:23px;line-height:1.3}
+.dialogue-line>strong{font-size:14px}
+.german-example{font-size:17px;line-height:1.55}
+.translation{font-size:14px;line-height:1.55}
+.grammar-table{font-size:14px;line-height:1.55}
+.grammar-table th{font-size:13px}
+.grammar-note h3{font-size:15px}
+.grammar-note p{font-size:14px;line-height:1.65;color:var(--text)}
+.discovery-question,.rule-tip,.review-challenge{font-size:15px;line-height:1.7}
+.exercise-card h3{font-size:16px;line-height:1.6}
+.answer-option{font-size:15px;min-height:44px;padding:10px 14px}
+.text-answer{font-size:16px;min-height:48px;line-height:1.4;max-width:100%;-webkit-appearance:none;appearance:none}
+.check-button,.primary-button{font-size:14px;min-height:44px}
+.answer-feedback,.practice-summary{font-size:14px;line-height:1.65}
+.review-points{font-size:15px;line-height:1.7}
+.completion-message{font-size:14px}
+button,input,select,textarea{font-size:16px}
+@media(max-width:680px){
+ .app-shell{padding-right:17px;padding-left:17px}
+ .page-heading p,.lesson-heading p{font-size:15px}
+ .teaching-section{padding:16px}
+ .note-grid{grid-template-columns:1fr}
+ .grammar-table{font-size:14px}
+ .text-answer{width:100%;font-size:16px}
+}
