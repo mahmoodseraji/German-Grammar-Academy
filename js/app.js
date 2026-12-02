@@ -37,7 +37,7 @@ $("lessonContent").addEventListener("click",event=>{if(event.target.id==="comple
  if(stats.correct!==stats.total)return;
  const button=$("completeLesson");button.disabled=true;button.textContent="Saving progress…";
  saveLessonProgress({lessonId:currentLessonId,level:"A1",score:stats.correct,total:stats.total}).then(()=>{
-  completedLessons.add(currentLessonId);renderUnits();openUnit(currentUnitId);
+  completedLessons.add(currentLessonId);renderUnits();
   $("completionMessage").textContent="Lesson completed and progress saved on this device.";
  }).catch(error=>{button.disabled=false;button.textContent="Complete lesson";$("completionMessage").textContent="Could not save progress: "+error.message;});
 }});
