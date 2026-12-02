@@ -1,4 +1,4 @@
-const CACHE="grammar-academy-shell-v2";
+const CACHE="grammar-academy-shell-v3";
 const CORE=["./","./index.html","./manifest.json","./css/tokens.css","./css/app.css","./js/app.js","./js/lesson-engine.js","./js/storage.js","./js/data/curriculum.js","./js/data/lessons.js"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("grammar-academy-")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
